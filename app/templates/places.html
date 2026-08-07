@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-center mb-4">Explore Historical Places</h2>
+
+<form class="mb-4" method="GET">
+    <input name="q" placeholder="Search places..." value="{{ q }}" 
+           class="form-control frosted-input">
+</form>
+
+<div class="row g-4">
+    {% for p in places %}
+    <div class="col-md-4">
+        <div class="frost-card p-3 shadow-sm">
+            <img src="{{ p.image.url }}" class="img-fluid rounded mb-3">
+            <h4>{{ p.title }}</h4>
+            <p class="text-muted">{{ p.city }}</p>
+            <a href="/places/{{ p.id }}/" class="btn btn-primary w-100">View Details</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

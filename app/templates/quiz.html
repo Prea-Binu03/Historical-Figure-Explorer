@@ -1,0 +1,202 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>History Quiz</title>
+
+<style>
+/* ===== RESET ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== PAGE ===== */
+body {
+    background: linear-gradient(135deg, #eef2f7, #dfe7f2);
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== QUIZ CARD ===== */
+.quiz-card {
+    background: #ffffff;
+    width: 760px;
+    max-width: 95%;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* ===== HEADER ===== */
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.quiz-header h2 {
+    color: #0a3d62;
+    font-size: 26px;
+}
+
+/* ===== TIMER ===== */
+#timer {
+    background: #ffe082;
+    color: #000;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+/* ===== QUESTION ===== */
+.quiz-question {
+    margin-bottom: 14px;
+    font-size: 20px;
+    color: #222;
+}
+
+/* ===== IMAGE ===== */
+.quiz-image-box {
+    width: 100%;
+    background: #f4f6fb;
+    border-radius: 14px;
+    padding: 10px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.quiz-image-box img {
+    max-width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* ===== OPTIONS ===== */
+.quiz-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background: #fafafa;
+    font-size: 16px;
+}
+
+.option:hover {
+    background: #eef4ff;
+    border-color: #0066ff;
+}
+
+.option input {
+    transform: scale(1.3);
+}
+
+/* ===== BUTTON ===== */
+.quiz-btn {
+    margin-top: 20px;
+    padding: 14px;
+    border: none;
+    background: linear-gradient(135deg, #0066ff, #004bcc);
+    color: #fff;
+    font-size: 17px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.quiz-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,102,255,0.4);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="quiz-card">
+
+    <!-- HEADER -->
+    <div class="quiz-header">
+        <h2>🏛 History Quiz</h2>
+        <span id="timer">⏱ 30s</span>
+    </div>
+
+    <!-- QUESTION -->
+    <h3 class="quiz-question">{{ question.question }}</h3>
+
+    <!-- IMAGE -->
+    {% if question.image %}
+    <div class="quiz-image-box">
+        <img src="{{ question.image.url }}" alt="Quiz Image">
+    </div>
+    {% endif %}
+
+    <!-- OPTIONS -->
+    <form method="post" class="quiz-form">
+        {% csrf_token %}
+
+        <label class="option">
+            <input type="radio" name="ans" value="A" required>
+            <span>{{ question.option_a }}</span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="ans" value="B">
+            <span>{{ question.option_b }}</span>
+        </label>
+
+        {% if question.option_c %}
+        <label class="option">
+            <input type="radio" name="ans" value="C">
+            <span>{{ question.option_c }}</span>
+        </label>
+        {% endif %}
+
+        {% if question.option_d %}
+        <label class="option">
+            <input type="radio" name="ans" value="D">
+            <span>{{ question.option_d }}</span>
+        </label>
+        {% endif %}
+
+        <button type="submit" class="quiz-btn">Next ➜</button>
+    </form>
+
+</div>
+
+<script>
+let timeLeft = 30;
+let timer = document.getElementById("timer");
+
+let countdown = setInterval(() => {
+    timeLeft--;
+    timer.innerText = "⏱ " + timeLeft + "s";
+
+    if (timeLeft <= 0) {
+        clearInterval(countdown);
+        document.querySelector(".quiz-form").submit();
+    }
+}, 1000);
+</script>
+
+</body>
+</html>

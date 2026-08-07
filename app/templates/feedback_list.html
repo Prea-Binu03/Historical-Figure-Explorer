@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">User Feedback</h2>
+
+    <div class="row g-3">
+
+        {% for f in feedbacks %}
+        <div class="col-md-6">
+            <div class="frost-card p-3 h-100">
+
+                <!-- User name -->
+                <strong>{{ f.user.username }}</strong>
+
+                <!-- ⭐ Star Rating -->
+                <div class="mt-1 mb-2">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= f.rating %}
+                            ⭐
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <!-- Comment -->
+                <p>{{ f.comment }}</p>
+
+                <!-- Photo -->
+                {% if f.photo %}
+                    <img src="{{ f.photo.url }}"
+                         class="img-fluid rounded mb-2"
+                         style="max-height:200px;">
+                {% endif %}
+
+                <!-- Date -->
+                <small class="text-muted">
+                    Submitted on {{ f.created_at|date:"d M Y, h:i A" }}
+                </small>
+
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p>No feedback available yet.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

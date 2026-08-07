@@ -1,0 +1,18 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-white mb-3">Historical Places</h1>
+<div class="glass p-3">
+<div class="row">
+{% for p in places %}
+<div class="col-md-4 mb-3">
+<div class="glass p-3 bg-white bg-opacity-50">
+<h5>{{ p.name }}</h5>
+<p>{{ p.description|truncatechars:100 }}</p>
+<a href="{% url 'book_place' p.id %}" class="btn btn-primary btn-sm">Book</a>
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+{% endblock %}

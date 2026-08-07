@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="mb-4">My Bookings</h2>
+
+<div class="row g-3">
+    {% for b in bookings %}
+    <div class="col-md-4">
+        <div class="frost-card p-3">
+            <h5>{{ b.place.title }}</h5>
+            <p><strong>Date:</strong> {{ b.date }}</p>
+            <p><strong>Status:</strong> {{ b.status }}</p>
+
+            <a href="{% url 'booking_detail' b.id %}">View Details</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

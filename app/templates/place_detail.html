@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- ================= PLACE DETAILS ================= -->
+    <div class="frost-card p-4 mb-4">
+        <div class="row align-items-center">
+
+            <div class="col-md-6">
+                <img src="{{ place.image.url }}" class="img-fluid rounded shadow">
+            </div>
+
+            <div class="col-md-6">
+                <h2>{{ place.title }}</h2>
+                <h5 class="text-muted">{{ place.city }}</h5>
+
+                <p class="mt-3">{{ place.description }}</p>
+
+                <h4 class="mt-3">Booking Amount: ₹{{ place.price }}</h4>
+
+                <a href="{% url 'book' place.id %}" class="btn btn-success w-100 mt-3">
+                    Book Now
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= REVIEWS ================= -->
+    <h4 class="mb-3">Reviews & Ratings</h4>
+
+    {% for f in reviews %}
+    <div class="review-card mb-3">
+
+        <div class="d-flex justify-content-between">
+            <strong>{{ f.user.username }}</strong>
+            <small class="text-muted">{{ f.created_at|date:"d M Y" }}</small>
+        </div>
+
+        <!-- Stars -->
+        <div class="stars my-1">
+            {% for i in "12345" %}
+                {% if forloop.counter <= f.rating %}
+                    <span class="star filled">★</span>
+                {% else %}
+                    <span class="star">★</span>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <p class="review-text">{{ f.comment }}</p>
+
+        {% if f.photo %}
+            <img src="{{ f.photo.url }}" class="review-img">
+        {% endif %}
+
+    </div>
+    {% empty %}
+        <p class="text-muted">No reviews for this place yet.</p>
+    {% endfor %}
+
+    <!-- ================= ADD REVIEW ================= -->
+    {% if user.is_authenticated %}
+    <hr>
+    <h5 class="mb-3">Add Your Review</h5>
+
+    <form method="POST" enctype="multipart/form-data" class="review-form">
+        {% csrf_token %}
+
+        <!-- Star Rating -->
+        <label class="mb-2 d-block">Your Rating</label>
+        <div class="star-rating mb-3">
+            {% for i in "54321" %}
+                <input type="radio" id="star{{ i }}" name="rating" value="{{ i }}" required>
+                <label for="star{{ i }}">★</label>
+            {% endfor %}
+        </div>
+
+        <!-- Comment -->
+        <textarea name="comment"
+                  class="form-control mb-3"
+                  rows="4"
+                  placeholder="Share your experience..."
+                  required></textarea>
+
+        <!-- Photo -->
+        <input type="file" name="photo" class="form-control mb-3">
+
+        <button class="btn btn-success px-4">Submit Review</button>
+    </form>
+
+    {% else %}
+        <p>Please <a href="{% url 'login' %}">login</a> to add a review.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

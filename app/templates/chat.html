@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.chat-wrapper {
+    width: 70%;
+    margin: 30px auto;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    height: 560px;
+}
+
+.chat-header {
+    padding: 18px;
+    background: linear-gradient(135deg, #004aad, #007bff);
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    border-radius: 18px 18px 0 0;
+    text-align: center;
+}
+
+.chat-box {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #f4f7fb;
+}
+
+.message {
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.message.user {
+    justify-content: flex-end;
+}
+
+.bubble {
+    padding: 12px 18px;
+    border-radius: 18px;
+    max-width: 70%;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.user .bubble {
+    background: #007bff;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.bot .bubble {
+    background: #e9ecef;
+    color: #333;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-input {
+    display: flex;
+    padding: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+.chat-input button {
+    margin-left: 10px;
+    padding: 14px 22px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.chat-input button:hover {
+    background: #0056cc;
+}
+
+.suggestions {
+    margin-top: 10px;
+}
+
+.suggestions span {
+    display: inline-block;
+    background: #eef2ff;
+    color: #004aad;
+    padding: 8px 14px;
+    margin: 5px;
+    border-radius: 18px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.suggestions span:hover {
+    background: #dbe5ff;
+}
+</style>
+
+<div class="chat-wrapper">
+    <div class="chat-header">
+        🤖 AI History Assistant
+    </div>
+
+    <div class="chat-box" id="chat-box"></div>
+
+    <div class="chat-input">
+        <input id="user-input" placeholder="Type your message..." />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+window.onload = function () {
+    addBubble(
+        "👋 Hi! I’m your <b>AI History Assistant</b>.<br><br>" +
+        "I can help you with:<br>" +
+        "• Historical places 🏰<br>" +
+        "• Famous monuments 🕌<br>" +
+        "• Indian history 📜<br><br>" +
+        "<b>Try asking:</b>",
+        "bot"
+    );
+
+    showSuggestions();
+};
+
+function showSuggestions() {
+    const box = document.getElementById("chat-box");
+    const div = document.createElement("div");
+    div.className = "suggestions";
+    div.innerHTML = `
+        <span onclick="quickAsk('Tell me about Taj Mahal')">Taj Mahal</span>
+        <span onclick="quickAsk('Who built Red Fort?')">Red Fort</span>
+        <span onclick="quickAsk('Best historical places in India')">Best places</span>
+        <span onclick="quickAsk('History of Qutub Minar')">Qutub Minar</span>
+    `;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+}
+
+function quickAsk(text) {
+    document.getElementById("user-input").value = text;
+    sendMessage();
+}
+
+function sendMessage() {
+    const input = document.getElementById("user-input");
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    addBubble(msg, "user");
+    input.value = "";
+
+    fetch("/chat/api/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-CSRFToken": "{{ csrf_token }}"
+        },
+        body: "message=" + encodeURIComponent(msg)
+    })
+    .then(res => res.text())
+    .then(reply => addBubble(reply, "bot"));
+}
+
+function addBubble(text, type) {
+    const box = document.getElementById("chat-box");
+    const msgDiv = document.createElement("div");
+    msgDiv.className = "message " + type;
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.innerHTML = text;
+
+    msgDiv.appendChild(bubble);
+    box.appendChild(msgDiv);
+    box.scrollTop = box.scrollHeight;
+}
+</script>
+
+{% endblock %}

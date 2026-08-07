@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Indian Historical Figures</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+           :root {
+            --primary-color: #004d99; /* Deep Blue for professionalism */
+            --secondary-color: #ff6f61; /* Coral/Orange for accent */
+            --light-bg: #f5f8fa;
+            --dark-bg: #2c3e50;
+            --text-dark: #333;
+            --text-light: #f7f7f7;
+            --max-width: 1100px; /* Reduced max-width for tighter, cleaner layout */
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--light-bg);
+            color: var(--text-dark);
+        }
+
+        /* GENERAL STYLING */
+        section {
+            padding: 100px 20px; 
+            text-align: center;
+        }
+
+        /* Center content within the max width */
+        .content-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 {
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 38px;
+            font-weight: 700;
+        }
+
+        /* MODERN NAVBAR */
+        .navbar {
+            background-color: white; 
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); 
+        }
+
+        .navbar a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* LOGO */
+        .nav-left a {
+            font-size: 26px !important;
+            font-weight: 800;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+            margin-left: 0;
+        }
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f5f8fa;
+            color: #333;
+        }
+
+        /* PAGE TITLE */
+        .page-title {
+            font-size: 38px;
+            font-weight: 800;
+            color: #004d99;
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 50px;
+        }
+
+        /* GRID */
+        .figure-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        /* FIGURE CARD */
+        .figure-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+            transition: 0.3s ease;
+            padding-bottom: 20px;
+            text-align: center;
+        }
+
+        .figure-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+        }
+
+        /* FIXED IMAGE: clean, centered, fully visible */
+        .figure-card img {
+            width: 100%;
+            max-height: 260px;
+            object-fit: contain;
+            padding: 15px;
+            background: #fff;
+        }
+
+        /* TEXT CONTENT */
+        .figure-card h3 {
+            font-size: 20px;
+            color: #004d99;
+            margin-top: 5px;
+            margin-bottom: 8px;
+            padding: 0 15px;
+        }
+
+        .figure-card p {
+            font-size: 14px;
+            color: #555;
+            padding: 0 20px;
+            line-height: 1.6;
+        }
+
+        /* BUTTON */
+        .back-btn {
+            text-align: center;
+            margin: 50px 0;
+        }
+
+        .btn-primary {
+            background: #ff6f61;
+            padding: 16px 35px;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 6px 15px rgba(255, 111, 97, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background: #e65c50;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="nav-left">
+            <a href="/">Historical Explorer</a>
+        </div>
+
+        <div class="nav-right">
+            <a href="/">Home</a>
+            <a href="/places/">Places</a>
+            <a href="/quiz/">Quiz</a>
+            <a href="/chat/">AI Chatbot</a>
+            <a href="/login/">Login</a>
+            <a href="/register/">Signup</a>
+        </div>
+    </div>
+
+
+    <!-- PAGE HEADING -->
+    <h1 class="page-title"> Great Indian Historical Figures</h1>
+    <p class="subtitle">Explore the leaders, kings, saints, and reformers who shaped India's past.</p>
+
+    <!-- GRID START -->
+    <div class="figure-grid">
+
+        <!-- Shivaji -->
+        <div class="figure-card">
+            <img src="/static/images/shivaji.jpg">
+            <h3>Chhatrapati Shivaji Maharaj</h3>
+            <p>Founder of the Maratha Empire, known for courage, strategy, and administration.</p>
+        </div>
+
+        <!-- Gandhi -->
+        <div class="figure-card">
+            <img src="/static/images/gandhi.jpg">
+            <h3>Mahatma Gandhi</h3>
+            <p>Leader of India's freedom movement, known for non-violence and truth.</p>
+        </div>
+
+        <!-- Ashoka -->
+        <div class="figure-card">
+            <img src="/static/images/ashoka.jpg">
+            <h3>Ashoka the Great</h3>
+            <p>Mauryan emperor who spread Buddhism and ruled with compassion.</p>
+        </div>
+
+        <!-- APJ Abdul Kalam -->
+        <div class="figure-card">
+            <img src="/static/images/kalam.jpg">
+            <h3>Dr. APJ Abdul Kalam</h3>
+            <p>India’s Missile Man and 11th President, known for science, honesty, and inspiration.</p>
+        </div>
+
+        <!-- Rani Lakshmibai -->
+        <div class="figure-card">
+            <img src="/static/images/lakshmibai.jpg">
+            <h3>Rani Lakshmibai</h3>
+            <p>Queen of Jhansi and symbol of resistance in the 1857 rebellion.</p>
+        </div>
+
+        <!-- Bhagat Singh -->
+        <div class="figure-card">
+            <img src="/static/images/bhagatsingh.jpg">
+            <h3>Bhagat Singh</h3>
+            <p>Revolutionary freedom fighter who inspired millions with his bravery.</p>
+        </div>
+
+        <!-- Subhas Chandra Bose -->
+        <div class="figure-card">
+            <img src="/static/images/bose.jpg">
+            <h3>Subhas Chandra Bose</h3>
+            <p>Leader of the Indian National Army, known as Netaji.</p>
+        </div>
+
+        <!-- Vivekananda -->
+        <div class="figure-card">
+            <img src="/static/images/vivekananda.jpg">
+            <h3>Swami Vivekananda</h3>
+            <p>Great philosopher who introduced Indian spirituality to the world.</p>
+        </div>
+
+    </div>
+    <!-- GRID END -->
+
+    <!-- BACK BUTTON -->
+    <div class="back-btn">
+        <a class="btn-primary" href="/">⬅ Back to Home</a>
+    </div>
+
+</body>
+</html>

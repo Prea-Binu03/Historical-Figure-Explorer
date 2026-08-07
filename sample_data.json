@@ -1,0 +1,28 @@
+{
+    "places": [
+        {
+            "title": "Taj Mahal",
+            "city": "Agra",
+            "price": 500,
+            "image": "sample1.jpg"
+        },
+        {
+            "title": "Red Fort",
+            "city": "Delhi",
+            "price": 300,
+            "image": "sample2.jpg"
+        }
+    ],
+    "quiz": [
+        {
+            "question": "Who built Taj Mahal?",
+            "answer": "Shah Jahan"
+        }
+    ],
+    "chatbot": [
+        {
+            "keyword": "taj",
+            "response": "The Taj Mahal was built by Shah Jahan."
+        }
+    ]
+}

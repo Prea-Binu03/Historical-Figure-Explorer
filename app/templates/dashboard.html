@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="text-center mb-4">Welcome, {{ user.username }}</h2>
+
+<div class="row g-4">
+
+    <!-- Bookings Card -->
+    <div class="col-md-4">
+        <div class="frost-card p-4 text-center">
+            <h4><i class="bi bi-calendar-check"></i> My Bookings</h4>
+            <p>You have {{ bookings.count }} bookings.</p>
+            <a href="/bookings/" class="btn btn-primary w-100">View Bookings</a>
+        </div>
+    </div>
+
+    <!-- Quiz Card -->
+    <div class="col-md-4">
+        <div class="frost-card p-4 text-center">
+            <h4><i class="bi bi-lightbulb"></i> Take Quiz</h4>
+            <p>{{ quiz_count }} questions available.</p>
+            <a href="/quiz/" class="btn btn-info w-100">Start Quiz</a>
+        </div>
+    </div>
+
+    <!-- Chatbot Card -->
+    <div class="col-md-4">
+        <div class="frost-card p-4 text-center">
+            <h4><i class="bi bi-robot"></i> AI Chatbot</h4>
+            <p>Ask anything about history.</p>
+            <a href="/chat/" class="btn btn-warning w-100">Start Chat</a>
+        </div>
+    </div>
+
+    <!-- Feedback Card -->
+    <div class="col-md-4">
+        <div class="frost-card p-4 text-center">
+            <h4><i class="bi bi-chat-left-text"></i> Feedback</h4>
+            <p>Submit your feedback.</p>
+            <a href="#" data-bs-toggle="modal" data-bs-target="#feedbackModal" class="btn btn-success w-100">Give Feedback</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- Feedback Modal -->
+<!-- ================= FEEDBACK MODAL ================= -->
+<div class="modal fade" id="feedbackModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content frost-card p-4">
+
+      <div class="modal-header border-0">
+        <h4 class="modal-title w-100 text-center">Submit Feedback</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="modal-body">
+
+          <!-- Select Place -->
+          <label class="fw-bold mb-2">Select Place</label>
+          <select name="place_id" class="form-select mb-3" required>
+            <option value="">-- Choose a place --</option>
+            {% for place in places %}
+              <option value="{{ place.id }}">{{ place.title }}</option>
+            {% endfor %}
+          </select>
+
+          <!-- ⭐ Rating -->
+          <label class="fw-bold mb-2 d-block">Your Rating</label>
+          <div class="star-rating mb-3">
+            {% for i in "54321" %}
+              <input type="radio" id="modal-star{{ i }}" name="rating" value="{{ i }}" required>
+              <label for="modal-star{{ i }}">★</label>
+            {% endfor %}
+          </div>
+
+          <!-- Comment -->
+          <textarea name="comment"
+                    class="form-control mb-3"
+                    rows="4"
+                    placeholder="Share your experience..."
+                    required></textarea>
+
+          <!-- Photo -->
+          <input type="file" name="photo" class="form-control">
+
+        </div>
+
+        <div class="modal-footer border-0">
+          <button class="btn btn-success w-100 py-2">
+            Submit Review
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}

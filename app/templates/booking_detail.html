@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-center">
+    <div class="frost-card p-4 shadow-lg" style="max-width:650px; width:100%; border-radius:18px;">
+
+        <h2 class="fw-bold text-center mb-3" style="color:#003366;">
+            Booking Details
+        </h2>
+
+        <hr>
+
+        <h4 class="fw-semibold mt-3">{{ booking.place.title }}</h4>
+        <p class="text-muted mt-1">
+            <strong>Date:</strong> {{ booking.date }} <br>
+            <strong>Status:</strong> 
+            {% if booking.status == "Confirmed" %}
+                <span class="badge bg-success">Confirmed</span>
+            {% elif booking.status == "Pending" %}
+                <span class="badge bg-warning text-dark">Pending</span>
+            {% else %}
+                <span class="badge bg-secondary">Unknown</span>
+            {% endif %}
+        </p>
+
+        <hr>
+
+        <h5 class="fw-bold">Payment Information</h5>
+        <div class="mt-2">
+            <p class="mb-1"><strong>Amount:</strong> ₹{{ payment.amount }}</p>
+            <p class="mb-1"><strong>Payment Method:</strong> {{ payment.method }}</p>
+
+            <p><strong>Status:</strong> 
+                {% if payment.status == "Paid" %}
+                    <span class="badge bg-success">Paid</span>
+                {% else %}
+                    <span class="badge bg-danger">Unpaid</span>
+                {% endif %}
+            </p>
+        </div>
+
+        <hr>
+
+        <div class="d-flex justify-content-between">
+
+            <a href="/bookings/" class="btn btn-outline-secondary px-4">
+                ← Back to Bookings
+            </a>
+
+            {% if payment.status != "Paid" %}
+            <a href="{% url 'payment' booking.id %}" class="btn btn-primary px-4">
+                Make Payment
+            </a>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

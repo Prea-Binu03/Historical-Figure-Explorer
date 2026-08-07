@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="booking-wrapper">
+    <div class="booking-card">
+        <h2>Book {{ place.title }}</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>No. of Members</label>
+                <input type="number" name="members" id="members" min="1" value="1" required>
+            </div>
+
+            <p class="price">
+                Price per person: ₹<span id="price">{{ place.price }}</span>
+            </p>
+
+            <h3 class="total">
+                Total Amount: ₹<span id="total">{{ place.price }}</span>
+            </h3>
+
+            <div class="form-group">
+                <label>Select Date</label>
+                <input type="date" name="date" required>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-block">
+                Proceed to Payment
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const pricePerPerson = parseInt(document.getElementById("price").innerText);
+    const membersInput = document.getElementById("members");
+    const totalSpan = document.getElementById("total");
+
+    function updateTotal() {
+        const members = parseInt(membersInput.value) || 1;
+        totalSpan.innerText = members * pricePerPerson;
+    }
+
+    membersInput.addEventListener("input", updateTotal);
+    updateTotal();
+</script>
+
+{% endblock %}

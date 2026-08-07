@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="frost-card p-5 mx-auto" style="max-width:800px;">
+
+    <!-- HEADER -->
+    <h2 class="text-center mb-2">🎉 Quiz Completed!</h2>
+
+    <p class="text-center lead">
+        Your Score: <strong>{{ score }}</strong> / {{ total }}
+    </p>
+
+    <hr>
+
+    <!-- ANSWER REVIEW -->
+    <h3 class="mt-4 mb-4 text-center">📘 Answer Review</h3>
+
+    {% if results %}
+        {% for r in results %}
+        <div class="p-4 mb-4 frost-card text-left">
+
+            <!-- Question -->
+            <h5 class="mb-2">
+                <strong>Q{{ forloop.counter }}.</strong>
+                {{ r.question.question }}
+            </h5>
+
+            <!-- IMAGE (only if exists) -->
+            {% if r.question.image %}
+                <img src="{{ r.question.image.url }}"
+                     alt="Question Image"
+                     class="img-fluid rounded mb-3"
+                     style="max-width:300px;">
+            {% endif %}
+
+            <!-- Status -->
+            {% if r.is_correct %}
+                <span class="badge bg-success mb-2">Correct</span>
+            {% else %}
+                <span class="badge bg-danger mb-2">Wrong</span>
+            {% endif %}
+
+            <!-- Your Answer -->
+           <p class="mt-2">
+        <strong>Your Answer:</strong>
+        {% if r.user_ans %}
+        {% if r.is_correct %}
+            <span class="text-success fw-bold">
+                ✔ {{ r.user_ans }}
+            </span>
+        {% else %}
+            <span class="text-danger fw-bold">
+                ✖ {{ r.user_ans }} – {{ r.user_text }}
+            </span>
+        {% endif %}
+    {% else %}
+        <span class="text-muted">Not answered</span>
+    {% endif %}
+</p>
+
+            <!-- Correct Answer -->
+            <p>
+                <strong>Correct Answer:</strong>
+                <span class="text-success fw-bold">
+                    {{ r.correct_ans }} – {{ r.correct_text }}
+                </span>
+            </p>
+
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-center text-muted">
+            No answers available for review.
+        </p>
+    {% endif %}
+
+    <!-- BUTTON -->
+    <a href="/dashboard/" class="btn btn-success mt-4 w-100">
+        ⬅ Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}
